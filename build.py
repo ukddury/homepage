@@ -8,7 +8,7 @@ e = lambda s: html.escape(str(s or ""))
 
 def worship():
     return "".join(
-        f'<div class="card"><h3>{e(w["name"])}</h3><p class="big">{e(w["time"])}</p><p>{e(w["place"])}</p></div>'
+        f'<div class="card"><h3>{e(w["name"])}</h3><p class="big">{e(w["time"])}</p>{('<p>'+e(w["place"])+'</p>') if w["place"] else ''}</div>'
         for w in c["worship"])
 
 def features():
@@ -39,6 +39,7 @@ def news():
 ct = c["contact"]
 map_link = f'<a class="btn" href="{e(ct["map_url"])}" target="_blank" rel="noopener">지도 보기</a>' if ct.get("map_url") else ""
 yt = f'<a class="btn" href="{e(ct["youtube_channel"])}" target="_blank" rel="noopener">유튜브 채널</a>' if ct.get("youtube_channel") else ""
+pastor = f'<p>담임목사 전화: <a href="tel:{e(ct["pastor_phone"])}">{e(ct["pastor_phone"])}</a></p>' if ct.get("pastor_phone") else ""
 mail = f'<p>이메일: {e(ct["email"])}</p>' if ct.get("email") else ""
 
 page = f"""<!doctype html>
@@ -73,7 +74,7 @@ footer{{text-align:center;padding:28px 16px;color:var(--muted);font-size:.9rem}}
 <section id="photos"><h2>활동 사진</h2>{photos()}</section>
 <section id="sermons"><h2>설교</h2>{sermons()}</section>
 <section id="news"><h2>교회 소식</h2>{news()}</section>
-<section id="visit"><h2>오시는 길</h2><p>주소: {e(ct["address"])}</p><p>전화: {e(ct["phone"])}</p>{mail}{map_link}{yt}</section>
+<section id="visit"><h2>오시는 길</h2><p>주소: {e(ct["address"])}</p><p>교회 전화: <a href="tel:{e(ct["phone"])}">{e(ct["phone"])}</a></p>{pastor}{mail}{map_link}{yt}</section>
 </main>
 <footer>© {e(c["name"])} · {e(c["denomination"])}</footer>
 </body></html>"""
